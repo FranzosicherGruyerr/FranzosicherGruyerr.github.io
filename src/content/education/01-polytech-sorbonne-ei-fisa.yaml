@@ -1,0 +1,44 @@
+order: 1
+school: "Polytech Sorbonne"
+location: "Paris"
+
+date:
+  fr: "2026 — 2029"
+  en: "2026 — 2029"
+
+degree:
+  fr: "Cycle ingénieur — Électronique et Informatique (EI)"
+  en: "Master of Engineering — Electronics & Computer Science (EI)"
+
+specialty:
+  fr: "FISA · Apprentissage"
+  en: "FISA · Apprenticeship"
+
+description:
+  fr: "Formation d'ingénieur en 3 ans en apprentissage (1590 h) répondant aux besoins de l'industrie en systèmes embarqués, électronique numérique et analogique, objets connectés et informatique industrielle."
+  en: "3-year work-study engineering degree (1,590 h) focused on embedded systems, digital & analog electronics, IoT, and industrial computing."
+
+highlights:
+  fr:
+    - "Rythme : 1 semaine école / 1 semaine entreprise (5 semestres), puis temps plein entreprise au dernier semestre"
+    - "Tronc commun : électronique analogique & numérique, informatique embarquée, automatique, traitement du signal, IA"
+    - "Mobilité internationale obligatoire de 9 semaines minimum · Partenariat CFA des Sciences"
+  en:
+    - "Schedule: 1 week school / 1 week company (first 5 semesters), then full-time in company during the final semester"
+    - "Core curriculum: analog & digital electronics, embedded computing, control systems, signal processing, AI"
+    - "Mandatory 9-week minimum international mobility · In partnership with CFA des Sciences"
+
+externalCard:
+  url: "https://www.polytech.sorbonne-universite.fr/formations/ei"
+  label:
+    fr: "Polytech Sorbonne — Filière Électronique et Informatique (EI FISA)"
+    en: "Polytech Sorbonne — Electronics & Computer Science (EI FISA)"
+  summary:
+    fr: "Présentation officielle de la spécialité Électronique et Informatique à Sorbonne Université."
+    en: "Official overview of the Electronics & Computer Science engineering track at Sorbonne University."
+
+pdf:
+  path: "/docs/formation-ei-fisa-polytech-sorbonne.pdf"
+  label:
+    fr: "Plaquette officielle EI — Polytech Sorbonne (PDF)"
+    en: "Official EI Program Brochure — Polytech Sorbonne (PDF)"

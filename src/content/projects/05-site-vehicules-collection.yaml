@@ -1,0 +1,31 @@
+order: 7
+featured: true
+
+date:
+  fr: "2024 — 2026"
+  en: "2024 — 2026"
+
+title:
+  fr: "Site web — Plateforme de vente de véhicules de collection"
+  en: "Website — Classic Car Marketplace Platform"
+
+context:
+  fr: "Projet école"
+  en: "Academic project"
+
+summary:
+  fr: "Conception et développement complet d'un site web dédié à la vente de véhicules de collection."
+  en: "End-to-end design and front-end development of a web platform for classic car listings."
+
+description:
+  fr: "Conception de l'architecture des pages, de la mise en page et intégration complète en HTML et CSS d'une plateforme web présentant des véhicules de collection à la vente."
+  en: "Page architecture, layout design, and full HTML/CSS implementation of a web marketplace showcasing classic vehicles for sale."
+
+languages:
+  - "HTML"
+  - "CSS"
+
+technologies:
+  - "Web"
+
+images: []

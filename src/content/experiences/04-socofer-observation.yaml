@@ -1,0 +1,44 @@
+order: 4
+organization: "Socofer France · Saint-Pierre-des-Corps"
+
+date:
+  fr: "Juin 2022"
+  en: "June 2022"
+
+title:
+  fr: "Stage d'observation — Industrie ferroviaire"
+  en: "Observation Internship — Railway Industry"
+
+context:
+  fr: "Observation · 1 sem."
+  en: "Observation · 1 week"
+
+description:
+  fr: "Découverte transversale d'un industriel ferroviaire : du bureau d'études à la chaudronnerie, en passant par le magasin et la direction financière."
+  en: "Cross-functional immersion in a railway manufacturing company, spanning the design office, sheet-metal workshop, warehouse, and finance department."
+
+highlights:
+  fr:
+    - "Suivi concret du passage de la conception CAO d'une cabine (Solid Edge) à sa fabrication réelle en atelier"
+    - "Compréhension des interactions entre les pôles ingénierie, production et gestion"
+  en:
+    - "Observed the full transition from cab CAD design (Solid Edge) to physical fabrication on the shop floor"
+    - "Gained an overview of how engineering, manufacturing, and management teams coordinate"
+
+languages: []
+
+technologies:
+  - "Industrie ferroviaire"
+  - "CAO · Solid Edge"
+  - "Vision industrielle"
+
+images: []
+
+externalCard:
+  url: "https://www.socofer.com/"
+  label:
+    fr: "Socofer — Industrie ferroviaire"
+    en: "Socofer — Railway Industry"
+  summary:
+    fr: "Concepteur et constructeur français de véhicules ferroviaires et d'équipements industriels."
+    en: "French designer and manufacturer of railway vehicles and industrial rail equipment."

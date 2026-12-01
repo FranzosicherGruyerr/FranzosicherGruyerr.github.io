@@ -1,0 +1,32 @@
+order: 6
+featured: true
+
+date:
+  fr: "2024 — 2026"
+  en: "2024 — 2026"
+
+title:
+  fr: "Suivi de chemin par robot — Carte électronique (FPGA)"
+  en: "Robot Path-Following — Electronic Board (FPGA)"
+
+context:
+  fr: "Projet école"
+  en: "Academic project"
+
+summary:
+  fr: "Conception schématique et logique numérique implémentée sur FPGA pour le suivi de chemin autonome d'un robot."
+  en: "Digital schematic design and FPGA implementation of autonomous path-following control logic for a robot."
+
+description:
+  fr: "Projet réalisé en cycle préparatoire (Polytech Paris-Saclay) : conception en saisie schématique de la logique numérique permettant à un robot de suivre automatiquement un chemin.\n\nLe circuit a été synthétisé puis implémenté directement sur carte électronique FPGA afin de valider en conditions réelles le comportement du robot."
+  en: "Built during the integrated preparatory cycle (Polytech Paris-Saclay): schematic-entry digital design implementing the control logic for an autonomous path-following robot.\n\nThe circuit was synthesized and deployed directly onto an FPGA electronic board to validate real-time robot navigation."
+
+languages:
+  - "VHDL"
+
+technologies:
+  - "FPGA"
+  - "Conception schématique"
+  - "Électronique numérique"
+
+images: []

@@ -1,0 +1,34 @@
+order: 2
+featured: true
+
+date:
+  fr: "2025 — Présent"
+  en: "2025 — Present"
+
+title:
+  fr: "Chaîne documentaire automatisée (Pandoc & Typst)"
+  en: "Automated Document Pipeline (Pandoc & Typst)"
+
+context:
+  fr: "Mini-outil"
+  en: "Mini-tool"
+
+summary:
+  fr: "Workflow automatisé de génération de fiches de cours et rapports techniques propres en PDF à partir de Markdown via Pandoc, Typst et LaTeX."
+  en: "Automated workflow compiling clean technical reports and study sheets to PDF from Markdown using Pandoc, Typst, and LaTeX."
+
+description:
+  fr: "Mise en place d'une chaîne complète de publication technique permettant de rédiger en Markdown et de compiler automatiquement des PDF structurés (mise en page multi-colonnes, formules mathématiques, schémas) grâce à des templates personnalisés Typst / LaTeX et des scripts de build Pandoc."
+  en: "Built an end-to-end technical publishing pipeline enabling Markdown authoring with automated compilation into structured PDFs (multi-column layouts, math equations, diagrams) powered by custom Typst / LaTeX templates and Pandoc build scripts."
+
+languages:
+  - "Markdown"
+  - "Bash"
+
+technologies:
+  - "Typst"
+  - "Pandoc"
+  - "LaTeX"
+  - "Automatisation"
+
+images: []

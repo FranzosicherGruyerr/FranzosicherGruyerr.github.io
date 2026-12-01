@@ -1,0 +1,33 @@
+order: 5
+featured: true
+
+date:
+  fr: "2024 — 2026"
+  en: "2024 — 2026"
+
+title:
+  fr: "Jeu Snake en C++ — Carte embarquée, LCD & potentiomètres"
+  en: "Embedded C++ Snake Game — LCD Board & Potentiometers"
+
+context:
+  fr: "Projet école"
+  en: "Academic project"
+
+summary:
+  fr: "Développement en C++ d'un jeu Snake sur carte microcontrôleur (famille LPC17xx) reliée à un écran LCD et pilotée par potentiomètres."
+  en: "Embedded C++ Snake game on an LPC17xx-family microcontroller board driving an LCD display with potentiometer inputs."
+
+description:
+  fr: "Développement complet d'un jeu Snake en C++ sur carte embarquée à microcontrôleur (famille LPC17xx).\n\nLe programme gère la boucle de jeu, les collisions, l'affichage temps réel sur écran LCD ainsi que la lecture des entrées analogiques via des potentiomètres servant de contrôleurs."
+  en: "Full implementation of a Snake game in C++ on an embedded microcontroller board (LPC17xx family).\n\nThe firmware handles game state, collision detection, real-time LCD display rendering, and analog input reading from potentiometers used as game controllers."
+
+languages:
+  - "C++"
+
+technologies:
+  - "LPC17xx"
+  - "Écran LCD"
+  - "Potentiomètres"
+  - "Embarqué"
+
+images: []

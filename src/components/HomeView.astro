@@ -1,0 +1,993 @@
+---
+import { getCollection } from 'astro:content';
+import { siteConfig, ui, withBase, type Lang } from '../data/site';
+import { getAllProjects, type ProjectImage } from '../lib/github-projects';
+import ExternalCard from './ExternalCard.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+
+const experiences = (await getCollection('experiences')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const education = (await getCollection('education')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const projects = await getAllProjects();
+
+// Liste unique des filtres de contexte (épurée)
+const contexts = Array.from(new Set(projects.map((p) => p.context[lang])));
+
+function getImageSrc(item: ProjectImage) {
+  return item.src.startsWith('http') ? item.src : withBase(item.src);
+}
+
+function getImageAlt(item: ProjectImage, fallback: string) {
+  return (lang === 'fr' ? item.alt_fr : item.alt_en) || fallback;
+}
+
+const cvHref = siteConfig.cvPath[lang];
+const githubProfileUrl = siteConfig.githubUsername
+  ? `https://github.com/${siteConfig.githubUsername}`
+  : siteConfig.githubUrl;
+
+const modalProjects = projects.map((p) => ({
+  slug: p.slug,
+  source: p.source,
+  title: p.title[lang],
+  context: p.context[lang],
+  date: p.date[lang],
+  summary: p.summary[lang],
+  description: p.description[lang],
+  languages: p.languages,
+  technologies: p.technologies,
+  images: p.images.map((img) => ({
+    src: getImageSrc(img),
+    alt: getImageAlt(img, p.title[lang]),
+  })),
+  links: p.links,
+  githubMeta: p.githubMeta || null,
+}));
+---
+
+<!-- HERO ASYMÉTRIQUE -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">{t.hero.eyebrow}</span>
+      <h1 class="hero-title">{siteConfig.name}</h1>
+      <p class="hero-tagline">{t.hero.headline}</p>
+      <p class="hero-lead">{t.hero.subheadline}</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">{t.hero.ctaProjects} →</a>
+        {
+          cvHref ? (
+            <a href={withBase(cvHref)} class="btn" download>
+              {t.hero.ctaCv}
+            </a>
+          ) : (
+            <span class="btn btn-ghost btn-disabled" aria-disabled="true">
+              {t.hero.ctaCvSoon}
+            </span>
+          )
+        }
+        <a href="#contact" class="btn btn-ghost">{t.hero.ctaContact}</a>
+      </div>
+    </div>
+
+    <aside class="hero-panel" aria-label={t.hero.panelTitle}>
+      <div class="panel-header">
+        <span>{t.hero.panelTitle}</span>
+        <span class="panel-tag">ING</span>
+      </div>
+      <dl class="panel-rows">
+        <div class="panel-row">
+          <dt>
+            <svg class="panel-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M1.5 6.2 8 3l6.5 3.2L8 9.4 1.5 6.2Z" />
+              <path d="M3.5 7.5V11c0 1 2 2 4.5 2s4.5-1 4.5-2V7.5" />
+            </svg>
+            {t.hero.panelSchoolLabel}
+          </dt>
+          <dd>{siteConfig.profile.school[lang]}</dd>
+        </div>
+        <div class="panel-row">
+          <dt>
+            <svg class="panel-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <circle cx="8" cy="6" r="3.5" />
+              <path d="M5.5 9.2 4.5 14 8 12.2 11.5 14l-1-4.8" />
+            </svg>
+            {t.hero.panelDiplomaLabel}
+          </dt>
+          <dd>{siteConfig.profile.diploma[lang]}</dd>
+        </div>
+        <div class="panel-row">
+          <dt>
+            <svg class="panel-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <rect x="2" y="3" width="12" height="11" />
+              <path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" />
+            </svg>
+            {t.hero.panelGraduationLabel}
+          </dt>
+          <dd>{siteConfig.profile.graduation[lang]}</dd>
+        </div>
+        <div class="panel-row">
+          <dt>
+            <svg class="panel-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <rect x="2" y="4.5" width="12" height="9" />
+              <path d="M5.5 4.5V3h5v1.5" />
+            </svg>
+            {t.hero.panelRoleLabel}
+          </dt>
+          <dd>{siteConfig.profile.availability[lang]}</dd>
+        </div>
+        <div class="panel-row">
+          <dt>
+            <svg class="panel-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M8 14s4.5-4.2 4.5-7.8A4.5 4.5 0 0 0 3.5 6.2C3.5 9.8 8 14 8 14Z" />
+              <circle cx="8" cy="6.2" r="1.4" />
+            </svg>
+            {t.hero.panelMobilityLabel}
+          </dt>
+          <dd>{siteConfig.profile.mobility[lang]}</dd>
+        </div>
+        <div class="panel-row">
+          <dt>
+            <svg class="panel-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M6 12.5c-2.5.8-2.5-1.2-3.5-1.5m7 3v-2.2a2 2 0 0 0-.6-1.5c2-.2 4.1-1 4.1-4.3a3.4 3.4 0 0 0-.9-2.3 3.1 3.1 0 0 0-.1-2.3s-.7-.2-2.4.9a8.3 8.3 0 0 0-4.4 0C3.5 1.2 2.8 1.4 2.8 1.4a3.1 3.1 0 0 0-.1 2.3 3.4 3.4 0 0 0-.9 2.3c0 3.3 2.1 4.1 4.1 4.3a2 2 0 0 0-.6 1.5V14" />
+            </svg>
+            {t.hero.panelGithubLabel}
+          </dt>
+          <dd>
+            {
+              siteConfig.githubUsername
+                ? `@${siteConfig.githubUsername}`
+                : t.hero.panelGithubPending
+            }
+          </dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <span class="section-index">{t.about.index}</span>
+        <h2 class="section-title">{t.about.title}</h2>
+      </div>
+    </div>
+
+    <div class="about-grid reveal">
+      <p class="about-lead">{t.about.lead}</p>
+      <div class="about-body">
+        {t.about.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+
+    <div class="interests-block reveal">
+      <h3 class="interests-heading">{t.about.interestsTitle}</h3>
+      <div class="interests-grid">
+        {
+          siteConfig.interests.map((item) => (
+            <article class="interest-card">
+              <h4 class="interest-title">{item.title[lang]}</h4>
+              <p class="interest-text">{item.text[lang]}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPÉRIENCES -->
+<section id="experiences" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <span class="section-index">{t.experiences.index}</span>
+        <h2 class="section-title">{t.experiences.title}</h2>
+      </div>
+      <p class="section-subtitle">{t.experiences.subtitle}</p>
+    </div>
+
+    {
+      experiences.length === 0 ? (
+        <p class="section-subtitle">{t.experiences.empty}</p>
+      ) : (
+        <div class="timeline">
+          {experiences.map((exp) => (
+            <article class="timeline-item reveal">
+              <div class="timeline-meta">
+                <span class="timeline-date">{exp.data.date[lang]}</span>
+                <span class="context-badge">{exp.data.context[lang]}</span>
+              </div>
+
+              <h3 class="timeline-title">{exp.data.title[lang]}</h3>
+              {exp.data.organization && (
+                <div class="timeline-org">{exp.data.organization}</div>
+              )}
+
+              <p class="timeline-desc">{exp.data.description[lang]}</p>
+
+              {exp.data.highlights && exp.data.highlights[lang].length > 0 && (
+                <ul class="timeline-highlights">
+                  {exp.data.highlights[lang].map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              )}
+
+              {(exp.data.languages.length > 0 || exp.data.technologies.length > 0) && (
+                <div class="tag-list">
+                  {exp.data.languages.map((l) => (
+                    <span class="tag">{l}</span>
+                  ))}
+                  {exp.data.technologies.map((tech) => (
+                    <span class="tag">{tech}</span>
+                  ))}
+                </div>
+              )}
+
+              {exp.data.externalCard && (
+                <div class="card-resources">
+                  <ExternalCard card={exp.data.externalCard} lang={lang} />
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<!-- PROJETS / PORTFOLIO -->
+<section id="projects" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <span class="section-index">{t.projects.index}</span>
+        <h2 class="section-title">{t.projects.title}</h2>
+      </div>
+      <p class="section-subtitle">{t.projects.subtitle}</p>
+    </div>
+
+    <!-- Barre de filtres interactive (uniquement par contexte, épurée) -->
+    <div class="filter-bar reveal" id="project-filters" role="group" aria-label={t.projects.filterContext}>
+      <span class="filter-label">{t.projects.filterContext}:</span>
+      <button type="button" class="filter-btn active" data-filter-type="all" data-filter-value="all">
+        {t.projects.filterAll}
+      </button>
+      {
+        contexts.map((ctx) => (
+          <button type="button" class="filter-btn" data-filter-type="context" data-filter-value={ctx}>
+            {ctx}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="projects-grid" id="projects-grid">
+      {
+        projects.map((project) => {
+          const firstImage = project.images.length > 0 ? project.images[0] : null;
+          const allTech = [...project.languages, ...project.technologies];
+
+          return (
+            <article
+              class="project-card reveal"
+              data-context={project.context[lang]}
+              data-tech={allTech.join('|')}
+            >
+              {firstImage && (
+                <button
+                  type="button"
+                  class="project-thumb project-thumb-btn"
+                  data-open-project={project.slug}
+                  aria-label={`${t.projects.viewDetails}: ${project.title[lang]}`}
+                >
+                  <img
+                    src={getImageSrc(firstImage)}
+                    alt={getImageAlt(firstImage, project.title[lang])}
+                    loading="lazy"
+                  />
+                </button>
+              )}
+
+              <div class="project-body">
+                <div class="project-top">
+                  <span
+                    class:list={[
+                      'context-badge',
+                      project.source === 'github' && 'context-badge-cyan',
+                    ]}
+                  >
+                    {project.context[lang]}
+                  </span>
+                  <span class="project-date">
+                    {project.githubMeta ? `★ ${project.githubMeta.stars} · ` : ''}
+                    {project.date[lang]}
+                  </span>
+                </div>
+
+                <h3 class="project-title">
+                  <button
+                    type="button"
+                    class="project-title-btn"
+                    data-open-project={project.slug}
+                  >
+                    {project.title[lang]}
+                  </button>
+                </h3>
+
+                <p class="project-summary">{project.summary[lang]}</p>
+
+                <div class="tag-list">
+                  {project.languages.map((l) => (
+                    <span class="tag">{l}</span>
+                  ))}
+                  {project.technologies.map((tech) => (
+                    <span class="tag">{tech}</span>
+                  ))}
+                </div>
+
+                <div class="project-footer">
+                  <button
+                    type="button"
+                    class="project-link project-link-btn"
+                    data-open-project={project.slug}
+                  >
+                    {t.projects.viewDetails} →
+                  </button>
+
+                  <div class="project-ext-links">
+                    {project.links.github && (
+                      <a href={project.links.github} target="_blank" rel="noopener noreferrer">
+                        {t.projects.github}
+                      </a>
+                    )}
+                    {project.links.demo && (
+                      <a href={project.links.demo} target="_blank" rel="noopener noreferrer">
+                        {t.projects.demo}
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <p id="projects-empty" class="section-subtitle" hidden style="margin-top: 1.5rem;">
+      {t.projects.empty}
+    </p>
+
+    <!-- Modale interactive OLED pour le détail d'un projet (sans quitter la page) -->
+    <dialog
+      id="project-modal"
+      class="project-modal"
+      aria-labelledby="modal-title"
+      data-lang={lang}
+      data-i18n={JSON.stringify(t.projects)}
+    >
+      <div class="modal-surface">
+        <div class="modal-topbar">
+          <div class="modal-badges" id="modal-badges"></div>
+          <button type="button" class="modal-close" id="modal-close" aria-label="Fermer">
+            ESC ✕
+          </button>
+        </div>
+
+        <h3 class="modal-title" id="modal-title"></h3>
+        <p class="modal-summary" id="modal-summary"></p>
+
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-footer" id="modal-footer"></div>
+      </div>
+    </dialog>
+
+    <script
+      type="application/json"
+      id="projects-data"
+      set:html={JSON.stringify(modalProjects)}
+    />
+  </div>
+</section>
+
+<!-- COMPÉTENCES & LANGUES -->
+<section id="skills" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <span class="section-index">{t.skills.index}</span>
+        <h2 class="section-title">{t.skills.title}</h2>
+      </div>
+      <p class="section-subtitle">{t.skills.subtitle}</p>
+    </div>
+
+    <div class="skills-grid reveal">
+      {
+        siteConfig.skills.map((group) => (
+          <article class="skill-group">
+            <h3 class="skill-group-title">{group.title[lang]}</h3>
+            <div class="tag-list" style="margin-top: 0;">
+              {group.items.map((item) => (
+                <span
+                  class:list={[
+                    'tag',
+                    group.accent === 'cyan' && 'tag-lang',
+                    group.accent === 'red' && 'tag-red',
+                  ]}
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- FORMATION -->
+<section id="education" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <span class="section-index">{t.education.index}</span>
+        <h2 class="section-title">{t.education.title}</h2>
+      </div>
+      <p class="section-subtitle">{t.education.subtitle}</p>
+    </div>
+
+    {
+      education.length === 0 ? (
+        <p class="section-subtitle">{t.education.empty}</p>
+      ) : (
+        <div class="education-grid">
+          {education.map((edu) => (
+            <article class="education-card reveal">
+              <div class="timeline-meta">
+                <span class="timeline-date">{edu.data.date[lang]}</span>
+                {edu.data.specialty && (
+                  <span class="context-badge">{edu.data.specialty[lang]}</span>
+                )}
+              </div>
+
+              <h3 class="timeline-title">{edu.data.degree[lang]}</h3>
+              <div class="timeline-org">
+                {edu.data.school}
+                {edu.data.location ? ` · ${edu.data.location}` : ''}
+              </div>
+
+              {edu.data.description && (
+                <p class="timeline-desc">{edu.data.description[lang]}</p>
+              )}
+
+              {edu.data.highlights && edu.data.highlights[lang].length > 0 && (
+                <ul class="timeline-highlights">
+                  {edu.data.highlights[lang].map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              )}
+
+              {(edu.data.externalCard || edu.data.pdf) && (
+                <div class="card-resources">
+                  {edu.data.externalCard && (
+                    <ExternalCard card={edu.data.externalCard} lang={lang} />
+                  )}
+                  {edu.data.pdf &&
+                    (edu.data.pdf.path ? (
+                      <a
+                        href={
+                          edu.data.pdf.path.startsWith('http')
+                            ? edu.data.pdf.path
+                            : withBase(edu.data.pdf.path)
+                        }
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="pdf-link"
+                      >
+                        <span class="pdf-badge">PDF</span>
+                        <span>{edu.data.pdf.label[lang]}</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
+                      <span class="pdf-link pdf-link-pending" aria-disabled="true">
+                        <span class="pdf-badge">PDF</span>
+                        <span>{edu.data.pdf.label[lang]}</span>
+                      </span>
+                    ))}
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<!-- GITHUB INTERACTIF -->
+<section id="github" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <span class="section-index">{t.github.index}</span>
+        <h2 class="section-title">{t.github.title}</h2>
+      </div>
+      <p class="section-subtitle">{t.github.subtitle}</p>
+    </div>
+
+    <div
+      class="github-shell reveal"
+      id="github-widget"
+      data-username={siteConfig.githubUsername}
+      data-lang={lang}
+      data-i18n={JSON.stringify(t.github)}
+    >
+      {
+        !siteConfig.githubUsername ? (
+          <div class="github-empty-box">
+            <div>
+              <h3>{t.github.notConfiguredTitle}</h3>
+              <p>{t.github.notConfiguredText}</p>
+            </div>
+            <a href={githubProfileUrl} target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              {t.github.visitProfile} →
+            </a>
+          </div>
+        ) : (
+          <p class="section-subtitle">{t.github.loading}</p>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <span class="section-index">{t.contact.index}</span>
+        <h2 class="section-title">{t.contact.title}</h2>
+      </div>
+      <p class="section-subtitle">{t.contact.subtitle}</p>
+    </div>
+
+    <div class:list={['contact-grid', !siteConfig.email && 'contact-grid-2', 'reveal']}>
+      {
+        siteConfig.email && (
+          <div class="contact-card">
+            <span class="contact-label">{t.contact.emailLabel}</span>
+            <a href={`mailto:${siteConfig.email}`} class="contact-value">
+              {siteConfig.email}
+            </a>
+            <div class="contact-actions">
+              <button
+                type="button"
+                class="copy-btn"
+                id="copy-email-btn"
+                data-email={siteConfig.email}
+                data-label={t.contact.copyEmail}
+                data-copied={t.contact.copied}
+              >
+                {t.contact.copyEmail}
+              </button>
+            </div>
+          </div>
+        )
+      }
+
+      <a href={githubProfileUrl} target="_blank" rel="noopener noreferrer" class="contact-card">
+        <span class="contact-label">{t.contact.githubLabel}</span>
+        <span class="contact-value">
+          {siteConfig.githubUsername ? `github.com/${siteConfig.githubUsername}` : 'GitHub'}
+        </span>
+      </a>
+
+      <a href={siteConfig.linkedinUrl} target="_blank" rel="noopener noreferrer" class="contact-card">
+        <span class="contact-label">{t.contact.linkedinLabel}</span>
+        <span class="contact-value">LinkedIn →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  // 0. Modale interactive OLED pour le détail des projets (sur la même page)
+  const modal = document.getElementById('project-modal') as HTMLDialogElement | null;
+  const dataEl = document.getElementById('projects-data');
+
+  if (modal && dataEl?.textContent) {
+    const projectsList = JSON.parse(dataEl.textContent) as any[];
+    const projectsBySlug = new Map(projectsList.map((p) => [p.slug, p]));
+    const modalLang = modal.dataset.lang || 'fr';
+    const labels = JSON.parse(modal.dataset.i18n || '{}');
+    const langPalette = ['#d91636', '#22d3ee', '#f4f4f6', '#ff5a75', '#67e8f9', '#71717a'];
+
+    const badgesEl = document.getElementById('modal-badges');
+    const titleEl = document.getElementById('modal-title');
+    const summaryEl = document.getElementById('modal-summary');
+    const bodyEl = document.getElementById('modal-body');
+    const footerEl = document.getElementById('modal-footer');
+    const closeBtn = document.getElementById('modal-close');
+
+    const esc = (str: string) =>
+      String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+    const openProject = (slug: string) => {
+      const p = projectsBySlug.get(slug);
+      if (!p || !badgesEl || !titleEl || !summaryEl || !bodyEl || !footerEl) return;
+
+      const badgeClass = p.source === 'github' ? 'context-badge context-badge-cyan' : 'context-badge';
+      badgesEl.innerHTML = `
+        <span class="${badgeClass}">${esc(p.context)}</span>
+        <span class="project-date">${esc(p.date)}</span>
+        ${p.source === 'github' ? `<span class="project-date">${esc(labels.sourceGithub || 'GitHub')}</span>` : ''}
+      `;
+
+      titleEl.textContent = p.title;
+      summaryEl.textContent = p.summary;
+
+      const sections: string[] = [];
+
+      // Description complète
+      sections.push(`
+        <div class="modal-section">
+          <div class="meta-block-label">${esc(labels.detailsTitle || 'Détails')}</div>
+          <p class="modal-desc">${esc(p.description)}</p>
+        </div>
+      `);
+
+      // Métadonnées GitHub si projet synchronisé
+      if (p.githubMeta) {
+        const gm = p.githubMeta;
+        const updatedDate = gm.updatedAt
+          ? new Intl.DateTimeFormat(modalLang === 'fr' ? 'fr-FR' : 'en-US', {
+              day: 'numeric',
+              month: 'short',
+              year: 'numeric',
+            }).format(new Date(gm.updatedAt))
+          : '';
+
+        const langBarHtml =
+          gm.languageBreakdown && gm.languageBreakdown.length > 0
+            ? `
+              <div style="margin-top: 1rem;">
+                <div class="meta-block-label">${esc(labels.languageBreakdownLabel || 'Langages')}</div>
+                <div class="gh-lang-bar">
+                  ${gm.languageBreakdown
+                    .map(
+                      (item: any, idx: number) =>
+                        `<span style="width:${item.percent}%;background:${langPalette[idx % langPalette.length]}" title="${esc(item.name)} (${item.percent}%)"></span>`
+                    )
+                    .join('')}
+                </div>
+                <div class="gh-lang-legend">
+                  ${gm.languageBreakdown
+                    .map(
+                      (item: any, idx: number) =>
+                        `<span class="gh-lang-item"><span class="gh-lang-dot" style="background:${langPalette[idx % langPalette.length]}"></span>${esc(item.name)} ${item.percent}%</span>`
+                    )
+                    .join('')}
+                </div>
+              </div>`
+            : '';
+
+        sections.push(`
+          <div class="gh-meta-box">
+            <div class="gh-meta-header">
+              <div class="meta-block-label" style="margin:0;">${esc(labels.ghMetaTitle || 'GitHub')}</div>
+              <span class="gh-handle">${esc(gm.fullName)}</span>
+            </div>
+            <div class="gh-meta-stats">
+              <div class="gh-stat-item"><span class="meta-block-label">${esc(labels.starsLabel || 'Stars')}</span><strong>★ ${gm.stars}</strong></div>
+              <div class="gh-stat-item"><span class="meta-block-label">${esc(labels.forksLabel || 'Forks')}</span><strong>${gm.forks}</strong></div>
+              ${gm.license ? `<div class="gh-stat-item"><span class="meta-block-label">${esc(labels.licenseLabel || 'License')}</span><strong>${esc(gm.license)}</strong></div>` : ''}
+              ${updatedDate ? `<div class="gh-stat-item"><span class="meta-block-label">${esc(labels.updatedLabel || 'Updated')}</span><strong>${esc(updatedDate)}</strong></div>` : ''}
+            </div>
+            ${langBarHtml}
+          </div>
+        `);
+      }
+
+      // Galerie d'images si présente
+      if (p.images && p.images.length > 0) {
+        sections.push(`
+          <div class="modal-gallery">
+            ${p.images
+              .map(
+                (img: any) =>
+                  `<figure><img src="${esc(img.src)}" alt="${esc(img.alt)}" loading="lazy" /><figcaption>${esc(img.alt)}</figcaption></figure>`
+              )
+              .join('')}
+          </div>
+        `);
+      }
+
+      // Langages & technologies
+      const tagsHtml = [
+        ...(p.languages || []).map((l: string) => `<span class="tag">${esc(l)}</span>`),
+        ...(p.technologies || []).map((tech: string) => `<span class="tag">${esc(tech)}</span>`),
+      ].join('');
+
+      if (tagsHtml) {
+        sections.push(`
+          <div class="modal-section">
+            <div class="meta-block-label">${esc(labels.technologiesLabel || 'Stack')}</div>
+            <div class="tag-list" style="margin-top:0;">${tagsHtml}</div>
+          </div>
+        `);
+      }
+
+      bodyEl.innerHTML = sections.join('');
+
+      const linkBtns: string[] = [];
+      if (p.links?.demo) {
+        linkBtns.push(
+          `<a href="${esc(p.links.demo)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${esc(labels.demo || 'Demo')} ↗</a>`
+        );
+      }
+      if (p.links?.github) {
+        linkBtns.push(
+          `<a href="${esc(p.links.github)}" target="_blank" rel="noopener noreferrer" class="btn">${esc(labels.github || 'GitHub')} →</a>`
+        );
+      }
+      footerEl.innerHTML = linkBtns.join('');
+      footerEl.hidden = linkBtns.length === 0;
+
+      const lockPageScroll = () => {
+        const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+        if (scrollbarWidth > 0) {
+          document.body.style.paddingRight = `${scrollbarWidth}px`;
+        }
+      };
+
+      const unlockPageScroll = () => {
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+        document.body.style.paddingRight = '';
+      };
+
+      lockPageScroll();
+      modal.showModal();
+    };
+
+    modal.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-open-project]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const slug = trigger.dataset.openProject;
+        if (slug) openProject(slug);
+      });
+    });
+
+    closeBtn?.addEventListener('click', () => modal.close());
+
+    // Fermer au clic sur l'arrière-plan sombre (backdrop)
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.close();
+    });
+  }
+
+  // 1. Filtrage client des projets
+  const filterBar = document.getElementById('project-filters');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('#projects-grid .project-card'));
+  const emptyMsg = document.getElementById('projects-empty');
+
+  if (filterBar && cards.length) {
+    const buttons = Array.from(filterBar.querySelectorAll<HTMLButtonElement>('.filter-btn'));
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const type = btn.dataset.filterType;
+        const val = btn.dataset.filterValue || '';
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const ctx = card.dataset.context || '';
+          const techs = (card.dataset.tech || '').split('|');
+          const match =
+            type === 'all' ||
+            (type === 'context' && ctx === val) ||
+            (type === 'tech' && techs.includes(val));
+
+          card.hidden = !match;
+          if (match) visibleCount++;
+        });
+
+        if (emptyMsg) {
+          emptyMsg.hidden = visibleCount > 0;
+        }
+      });
+    });
+  }
+
+  // 2. Copie rapide de l'adresse email
+  const copyBtn = document.getElementById('copy-email-btn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.getAttribute('data-email') || '';
+      const label = copyBtn.getAttribute('data-label') || 'Copy';
+      const copied = copyBtn.getAttribute('data-copied') || 'Copied!';
+      try {
+        await navigator.clipboard.writeText(email);
+        copyBtn.textContent = copied;
+        setTimeout(() => {
+          copyBtn.textContent = label;
+        }, 1800);
+      } catch {
+        // Fallback silencieux si le presse-papiers est bloqué
+      }
+    });
+  }
+
+  // 3. Widget GitHub interactif (API publique gratuite)
+  const ghWidget = document.getElementById('github-widget');
+  const username = ghWidget?.dataset.username?.trim();
+
+  if (ghWidget && username) {
+    const lang = ghWidget.dataset.lang || 'fr';
+    const labels = JSON.parse(ghWidget.dataset.i18n || '{}');
+    const palette = ['#d91636', '#22d3ee', '#f4f4f6', '#ff5a75', '#67e8f9', '#71717a'];
+
+    const escapeHtml = (str: string) =>
+      str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+    (async () => {
+      try {
+        const [userRes, reposRes] = await Promise.all([
+          fetch(`https://api.github.com/users/${encodeURIComponent(username)}`),
+          fetch(
+            `https://api.github.com/users/${encodeURIComponent(username)}/repos?sort=updated&per_page=12`
+          ),
+        ]);
+
+        if (!userRes.ok) throw new Error('GitHub API error');
+        const user = await userRes.json();
+        const repos = reposRes.ok ? await reposRes.json() : [];
+        const publicRepos = Array.isArray(repos) ? repos.filter((r: any) => !r.fork) : [];
+
+        // Statistiques de langages à partir des dépôts publics
+        const langCounts: Record<string, number> = {};
+        publicRepos.forEach((repo: any) => {
+          if (repo.language) {
+            langCounts[repo.language] = (langCounts[repo.language] || 0) + 1;
+          }
+        });
+        const totalWithLang = Object.values(langCounts).reduce((a, b) => a + b, 0);
+        const sortedLangs = Object.entries(langCounts).sort((a, b) => b[1] - a[1]);
+
+        const profileHtml = `
+          <div class="gh-profile-bar">
+            <div class="gh-identity">
+              <img class="gh-avatar" src="${escapeHtml(user.avatar_url)}" alt="${escapeHtml(user.login)}" />
+              <div>
+                <h3 class="gh-name">${escapeHtml(user.name || user.login)}</h3>
+                <span class="gh-handle">@${escapeHtml(user.login)}</span>
+              </div>
+            </div>
+            <div class="gh-metrics">
+              <span><strong>${user.public_repos ?? 0}</strong>${escapeHtml(labels.profileRepos)}</span>
+              <span><strong>${user.followers ?? 0}</strong>${escapeHtml(labels.profileFollowers)}</span>
+            </div>
+            <a href="${escapeHtml(user.html_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              ${escapeHtml(labels.visitProfile)} →
+            </a>
+          </div>
+        `;
+
+        if (publicRepos.length === 0) {
+          ghWidget.innerHTML =
+            profileHtml +
+            `<div class="github-empty-box">
+              <div>
+                <h3>${escapeHtml(labels.emptyReposTitle)}</h3>
+                <p>${escapeHtml(labels.emptyReposText)}</p>
+              </div>
+            </div>`;
+          return;
+        }
+
+        const langsHtml =
+          totalWithLang > 0
+            ? `
+            <div class="gh-langs">
+              <div class="gh-langs-title">${escapeHtml(labels.languagesTitle)}</div>
+              <div class="gh-lang-bar">
+                ${sortedLangs
+                  .map(([name, count], idx) => {
+                    const pct = Math.round((count / totalWithLang) * 100);
+                    return `<span style="width:${pct}%;background:${palette[idx % palette.length]}" title="${escapeHtml(name)} (${pct}%)"></span>`;
+                  })
+                  .join('')}
+              </div>
+              <div class="gh-lang-legend">
+                ${sortedLangs
+                  .map(([name, count], idx) => {
+                    const pct = Math.round((count / totalWithLang) * 100);
+                    return `<span class="gh-lang-item"><span class="gh-lang-dot" style="background:${palette[idx % palette.length]}"></span>${escapeHtml(name)} ${pct}%</span>`;
+                  })
+                  .join('')}
+              </div>
+            </div>`
+            : '';
+
+        const dateFmt = new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-US', {
+          month: 'short',
+          year: 'numeric',
+        });
+
+        const reposHtml = `
+          <div class="gh-repos-grid">
+            ${publicRepos
+              .slice(0, 6)
+              .map((repo: any) => {
+                const updated = repo.updated_at ? dateFmt.format(new Date(repo.updated_at)) : '';
+                const demoLink =
+                  repo.homepage && /^https?:\/\//.test(repo.homepage)
+                    ? `<a href="${escapeHtml(repo.homepage)}" target="_blank" rel="noopener noreferrer">${escapeHtml(labels.demoLabel)} ↗</a>`
+                    : '';
+                return `
+                  <article class="gh-repo-card">
+                    <div class="gh-repo-top">
+                      <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" class="gh-repo-name">
+                        ${escapeHtml(repo.name)}
+                      </a>
+                      <span class="gh-repo-stars">★ ${repo.stargazers_count ?? 0}</span>
+                    </div>
+                    <p class="gh-repo-desc">${escapeHtml(repo.description || labels.noDescription)}</p>
+                    <div class="gh-repo-footer">
+                      <span>${escapeHtml(repo.language || '—')} · ${escapeHtml(updated)}</span>
+                      <span class="gh-repo-links">
+                        ${demoLink}
+                        <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(labels.codeLabel)} →</a>
+                      </span>
+                    </div>
+                  </article>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+
+        ghWidget.innerHTML = profileHtml + langsHtml + reposHtml;
+      } catch {
+        ghWidget.innerHTML = `<p class="section-subtitle">${escapeHtml(labels.error)}</p>`;
+      }
+    })();
+  }
+</script>

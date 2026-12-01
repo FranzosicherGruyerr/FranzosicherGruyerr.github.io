@@ -1,0 +1,50 @@
+order: 3
+organization: "Socofer France · Saint-Pierre-des-Corps"
+
+date:
+  fr: "Juin 2025"
+  en: "June 2025"
+
+title:
+  fr: "Assistant aux méthodes — Stage ouvrier"
+  en: "Methods Assistant — Shop-Floor Internship"
+
+context:
+  fr: "Stage · 1 mois"
+  en: "Internship · 1 month"
+
+description:
+  fr: "Stage en atelier au sein de l'usine de montage et de maintenance d'engins ferroviaires de Socofer, aux côtés de l'équipe méthodes sur l'optimisation logistique et informatique des stocks."
+  en: "Workshop internship within Socofer's railway vehicle assembly and maintenance plant, supporting the methods team on inventory and shop-floor logistics optimization."
+
+highlights:
+  fr:
+    - "Refonte de la codification des emplacements magasin et gestion informatique des stocks de pièces usinées (comparaison besoins / disponibilités)"
+    - "Mise en place d'un système de codes-barres sur les emplacements pour accélérer l'identification des pièces en atelier"
+    - "Réalisation d'un film d'entreprise au drone couvrant la chaîne de montage (soudure, assemblage, peinture, essais)"
+    - "Initiation pratique au soudage par points sur échantillons de châssis"
+  en:
+    - "Redesigned warehouse location coding and managed machined-parts inventory against active locomotive build requirements"
+    - "Deployed a barcode labeling system across storage locations to speed up shop-floor part identification"
+    - "Filmed a company drone video showcasing the full production line from welding and assembly to painting and testing"
+    - "Hands-on introduction to spot welding on chassis samples"
+
+languages: []
+
+technologies:
+  - "Méthodes industrielles"
+  - "Codes-barres & Stocks"
+  - "Divalto"
+  - "Excel"
+  - "Drone"
+
+images: []
+
+externalCard:
+  url: "https://www.socofer.com/"
+  label:
+    fr: "Socofer — Industrie ferroviaire"
+    en: "Socofer — Railway Industry"
+  summary:
+    fr: "Concepteur et constructeur français de véhicules ferroviaires, draisines et équipements de maintenance des voies."
+    en: "French designer and manufacturer of railway vehicles, track maintenance machines, and specialized rail equipment."

@@ -1,0 +1,35 @@
+order: 1
+featured: true
+
+date:
+  fr: "2025 — Présent"
+  en: "2025 — Present"
+
+title:
+  fr: "Environnement Linux sur mesure & Mini-outils CLI"
+  en: "Custom Linux Environment & Personal CLI Tools"
+
+context:
+  fr: "Mini-outil"
+  en: "Mini-tool"
+
+summary:
+  fr: "Configuration avancée sous Void Linux / Sway (Wayland) et développement de scripts et utilitaires CLI d'automatisation au quotidien."
+  en: "Advanced Void Linux / Sway (Wayland) workstation setup paired with custom CLI utilities for daily automation."
+
+description:
+  fr: "Conception et maintenance d'un environnement de travail Linux minimaliste et reproductible (Void Linux, gestionnaire de fenêtres Sway sous Wayland, dotfiles).\n\nDéveloppement de plusieurs utilitaires en ligne de commande pour automatiser les tâches récurrentes : synchronisation de fichiers, gestion d'agenda, compilation automatisée de documents et scripts d'administration système."
+  en: "Design and maintenance of a minimalist, reproducible Linux workstation (Void Linux, Sway tiling window manager on Wayland, dotfiles).\n\nBuilt several command-line utilities to automate daily workflows: file synchronization, calendar utilities, automated document builds, and system administration scripts."
+
+languages:
+  - "Bash"
+  - "Python"
+  - "C++"
+
+technologies:
+  - "Void Linux"
+  - "Wayland / Sway"
+  - "CLI"
+  - "Automatisation"
+
+images: []

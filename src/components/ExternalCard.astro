@@ -1,0 +1,26 @@
+---
+import type { Lang } from '../data/site';
+import { resolveExternalCard, type ExternalCardInput } from '../lib/link-preview';
+
+interface Props {
+  card: ExternalCardInput;
+  lang: Lang;
+}
+
+const { card, lang } = Astro.props;
+const resolved = await resolveExternalCard(card, lang);
+---
+
+<a
+  href={resolved.url}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="external-card"
+>
+  <div class="external-card-top">
+    <span class="external-card-domain">{resolved.domain}</span>
+    <span class="external-card-arrow" aria-hidden="true">↗</span>
+  </div>
+  <div class="external-card-title">{resolved.title}</div>
+  {resolved.summary && <p class="external-card-summary">{resolved.summary}</p>}
+</a>

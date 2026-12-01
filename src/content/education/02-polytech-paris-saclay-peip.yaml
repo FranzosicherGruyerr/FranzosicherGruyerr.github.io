@@ -1,0 +1,38 @@
+order: 2
+school: "Polytech Paris-Saclay"
+location: "Orsay / Saclay"
+
+date:
+  fr: "2024 — 2026"
+  en: "2024 — 2026"
+
+degree:
+  fr: "Cycle préparatoire intégré (PeiP) — Parcours numérique"
+  en: "Integrated Preparatory Cycle (PeiP) — Digital Track"
+
+specialty:
+  fr: "PeiP · Numérique"
+  en: "PeiP · Digital"
+
+description:
+  fr: "Formation scientifique et technique préparatoire au cycle ingénieur du réseau Polytech, orientée informatique, électronique et projets matériels."
+  en: "Scientific and technical preparatory program for Polytech engineering schools, focused on computer science, electronics, and hands-on hardware projects."
+
+highlights:
+  fr:
+    - "Projets pratiques en conception numérique / FPGA, C++ embarqué (écran LCD & potentiomètres) et développement web"
+    - "Développement web et notions de base en cryptographie"
+    - "Socle scientifique en mathématiques, physique et informatique"
+  en:
+    - "Hands-on projects in digital design / FPGA, embedded C++ (LCD display & potentiometers), and web development"
+    - "Web development and foundational cryptography concepts"
+    - "Core foundations in mathematics, physics, and computer science"
+
+externalCard:
+  url: "https://www.polytech.universite-paris-saclay.fr/"
+  label:
+    fr: "Polytech Saclay"
+    en: "Polytech Saclay"
+  summary:
+    fr: "Découvrez Polytech Paris-Saclay sur son site officiel"
+    en: "Discover Polytech Paris-Saclay on its official website"

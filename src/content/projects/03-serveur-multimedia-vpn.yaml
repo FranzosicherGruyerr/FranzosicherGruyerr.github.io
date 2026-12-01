@@ -1,0 +1,38 @@
+order: 4
+featured: true
+
+date:
+  fr: "2024 — Présent"
+  en: "2024 — Present"
+
+title:
+  fr: "Mise en place et gestion de serveur"
+  en: "Server Deployment & Management"
+
+context:
+  fr: "Projet personnel"
+  en: "Personal project"
+
+summary:
+  fr: "Déploiement et exploitation d'un serveur personnel sous Debian et Docker Compose (initié sur Raspberry Pi 3) : Jellyfin, Nextcloud, Immich, reverse proxy, DNS, VPN et mises à jour Watchtower."
+  en: "Deployment and operation of a personal Debian & Docker Compose server (initially prototyped on a Raspberry Pi 3): Jellyfin, Nextcloud, Immich, reverse proxy, DNS, VPN, and Watchtower."
+
+description:
+  fr: "Démarche d'auto-hébergement initiée sur Raspberry Pi 3 (installation Linux embarqué, configuration réseau et premiers services) puis portée sur un serveur dédié sous Debian orchestré avec Docker Compose.\n\nServices déployés : Jellyfin (multimédia), Nextcloud (cloud personnel) et Immich (sauvegarde photo). L'infrastructure intègre un reverse proxy, une gestion DNS dédiée, un accès distant sécurisé par VPN, des sauvegardes automatisées et la mise à jour continue des conteneurs via Watchtower."
+  en: "Self-hosting journey initiated on a Raspberry Pi 3 (embedded Linux bring-up, networking, and initial services) and scaled to a dedicated Debian server orchestrated with Docker Compose.\n\nDeployed services include Jellyfin (media), Nextcloud (private cloud), and Immich (photo backup). The stack features a reverse proxy, custom DNS routing, VPN-secured remote access, automated backups, and continuous container updates via Watchtower."
+
+languages: []
+
+technologies:
+  - "Debian"
+  - "Docker Compose"
+  - "Raspberry Pi 3"
+  - "Reverse Proxy"
+  - "DNS"
+  - "VPN"
+  - "Jellyfin"
+  - "Nextcloud"
+  - "Immich"
+  - "Watchtower"
+
+images: []

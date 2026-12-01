@@ -1,0 +1,34 @@
+order: 3
+featured: true
+
+date:
+  fr: "2025 — Présent"
+  en: "2025 — Present"
+
+title:
+  fr: "Conception numérique VHDL & Assembleur RISC-V"
+  en: "VHDL Digital Design & RISC-V Assembly"
+
+context:
+  fr: "Projet école"
+  en: "Academic project"
+
+summary:
+  fr: "Modélisation et simulation de circuits numériques en VHDL (ModelSim) et programmation bas niveau en assembleur RISC-V (RARS)."
+  en: "Digital circuit modeling and simulation in VHDL (ModelSim) alongside low-level RISC-V assembly programming (RARS)."
+
+description:
+  fr: "Travaux d'architecture matérielle et d'électronique numérique combinant description matérielle en VHDL avec simulation fonctionnelle sous ModelSim, ainsi que programmation bas niveau en assembleur RISC-V (simulateur RARS) : gestion des registres, pile, appels de fonctions et exécution proche du matériel."
+  en: "Hardware architecture and digital electronics work combining VHDL hardware description and functional simulation in ModelSim with low-level RISC-V assembly programming (RARS simulator): register management, stack frames, subroutines, and close-to-metal execution."
+
+languages:
+  - "VHDL"
+  - "RISC-V Assembly"
+
+technologies:
+  - "ModelSim"
+  - "RARS"
+  - "Architecture processeur"
+  - "Électronique numérique"
+
+images: []

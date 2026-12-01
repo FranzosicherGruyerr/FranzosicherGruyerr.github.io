@@ -1,0 +1,53 @@
+order: 1
+organization: "Aumovio — Commercial & Special Vehicles (Rambouillet) · Product Line Radios"
+
+date:
+  fr: "2026 — 2029"
+  en: "2026 — 2029"
+
+title:
+  fr: "Apprenti Ingénieur — Product Line Radios"
+  en: "Engineering Apprentice — Radios Product Line"
+
+context:
+  fr: "Alternance · 3 ans"
+  en: "Apprenticeship · 3 years"
+
+description:
+  fr: "Alternance d'ingénieur au sein de la Business Area Commercial & Special Vehicles (Rambouillet), rattaché à la Product Line Radios. Activités combinant vérification logicielle sur bus CAN, manipulations matérielles, suivi produit et coordination technique internationale."
+  en: "Engineering apprenticeship within the Commercial & Special Vehicles Business Area (Rambouillet), assigned to the Radios Product Line. Combining CAN-bus software verification, hardware testing, product tracking, and international technical coordination."
+
+highlights:
+  fr:
+    - "Vérification logicielle (SW) du comportement radio et tests via logiciels d'analyse et de traitement de trames CAN"
+    - "Manipulations matérielles : démontage, remontage, reprogrammation et mise en œuvre sur banc de test logiciel"
+    - "Gestion des claims clients : analyse des anomalies et reprogrammations produit"
+    - "Suivi d'avancement projet (PAL produit), édition de datasheets, rédaction de rapports et présentations produit (Suite Office)"
+    - "Communication en anglais avec les fournisseurs SW (suivi de bugs), participation aux réunions Teams et suivi des échéances"
+  en:
+    - "Software verification (SW) of radio behavior and testing using CAN-frame analysis and processing tools"
+    - "Hardware handling: radio disassembly, reassembly, reprogramming, and software test bench execution"
+    - "Customer claim management: issue analysis and product reprogramming"
+    - "Project progress tracking (Product PAL), datasheet editing, technical reporting, and product presentations (Microsoft Office)"
+    - "Technical coordination in English with SW suppliers (bug tracking), Teams meetings, and milestone follow-up"
+
+languages: []
+
+technologies:
+  - "Bus CAN"
+  - "Vérification SW"
+  - "Reprogrammation embarquée"
+  - "Product Line Radios"
+  - "Datasheets & PAL"
+  - "Suite Office"
+
+images: []
+
+externalCard:
+  url: "https://www.aumovio.com/"
+  label:
+    fr: "Aumovio — Commercial & Special Vehicles (Rambouillet)"
+    en: "Aumovio — Commercial & Special Vehicles (Rambouillet)"
+  summary:
+    fr: "Business Area dédiée aux solutions électroniques embarquées, connectivité et équipements pour véhicules commerciaux et spéciaux."
+    en: "Business Area dedicated to embedded electronic solutions, connectivity, and equipment for commercial and special vehicles."

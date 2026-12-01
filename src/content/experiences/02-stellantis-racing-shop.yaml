@@ -1,0 +1,47 @@
+order: 2
+organization: "Stellantis Racing Shop · Gonesse"
+
+date:
+  fr: "Mai — Juin 2026"
+  en: "May — June 2026"
+
+title:
+  fr: "Préparateur automobile — Stage ouvrier"
+  en: "Automotive Parts & Kitting — Shop-Floor Internship"
+
+context:
+  fr: "Stage · 1 mois"
+  en: "Internship · 1 month"
+
+description:
+  fr: "Immersion au cœur de la chaîne de production de voitures de rallye (Peugeot 208 Racing, Opel Corsa Rally6, Lancia Ypsilon HF Racing, Citroën C3 Rally2) : préparation des kits d'assemblage pour le site de Poissy et des commandes clients."
+  en: "Hands-on immersion in rally car production logistics (Peugeot 208 Racing, Opel Corsa Rally6, Lancia Ypsilon HF Racing, Citroën C3 Rally2), preparing assembly kits for the Poissy plant and direct customer orders."
+
+highlights:
+  fr:
+    - "Constitution des kits de pièces mécaniques, raccords électriques et systèmes électroniques embarqués"
+    - "Adaptation du conditionnement (cartons, palettes) selon la fragilité et le volume pour expéditions Poissy et clients"
+    - "Réception des marchandises, réapprovisionnement et suivi informatique des stocks"
+  en:
+    - "Assembled vehicle kits combining mechanical parts, electrical harnesses, and embedded electronic systems"
+    - "Adapted packaging (boxes, pallets) to part fragility and volume for Poissy assembly and customer shipments"
+    - "Handled incoming deliveries, restocking, and inventory tracking via dedicated stock software"
+
+languages: []
+
+technologies:
+  - "Chaîne de production rallye"
+  - "Systèmes embarqués"
+  - "Gestion de stocks"
+  - "Logistique industrielle"
+
+images: []
+
+externalCard:
+  url: "https://www.peugeotsport-store.com/"
+  label:
+    fr: "Stellantis Motorsport — Racing Shop"
+    en: "Stellantis Motorsport — Racing Shop"
+  summary:
+    fr: "Activité compétition client de Stellantis Motorsport : pièces techniques, assemblage et support pour véhicules de course."
+    en: "Stellantis Motorsport customer racing division: technical parts, assembly kitting, and motorsport vehicle support."
